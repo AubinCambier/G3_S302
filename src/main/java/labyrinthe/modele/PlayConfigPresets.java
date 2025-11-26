@@ -1,11 +1,14 @@
 package labyrinthe.modele;
 
 /**
- centralisation des presets pour la génération des labyrinthes
+ * Centralisation des presets pour la génération des labyrinthes.
  */
 public final class PlayConfigPresets {
     private PlayConfigPresets() {}
 
+    /**
+     * Retourne la configuration type pour un monde/difficulté donnés.
+     */
     public static PlayConfig forWorld(int worldIndex, String difficulty) {
         int stageStep = Math.max(1, Math.min(6, worldIndex));
         String d = (difficulty == null ? "easy" : difficulty.toLowerCase());
@@ -43,5 +46,4 @@ public final class PlayConfigPresets {
         return new PlayConfig(worldIndex, d, w, h, PlayConfig.MazeType.PERFECT, null, minDist, 6, vision);
     }
 }
-
 

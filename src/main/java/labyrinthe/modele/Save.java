@@ -2,17 +2,24 @@ package labyrinthe.modele;
 
 import java.util.*;
 
+/**
+ * Représente une sauvegarde complète : progression classique, stats parent/mère, métadonnées.
+ */
 public class Save {
+    /**
+     * Statistiques associées à une difficulté donnée.
+     */
     public static class DifficultyStats {
-        //Les statistique pour une diffuculté donnée
         public boolean completed;
         public Integer bestTime; // seconds
         public Integer bestPathLen;//utilisation des Integer pour mettre null
         public Integer tries;
     }
 
+    /**
+     * Progression pour un monde spécifique.
+     */
     public static class WorldProgress {
-        //progression pour un monde specifique
         public boolean unlocked;
         public Map<String, DifficultyStats> difficulties = new HashMap<>();
         public WorldProgress() {
@@ -22,8 +29,10 @@ public class Save {
         }
     }
 
+    /**
+     * Métadonnées d'une sauvegarde.
+     */
     public static class Meta {
-        //Les données pour la sauvegarde
         public String createdAt;
         public String updatedAt;
         public Integer lastWorld;
@@ -37,6 +46,9 @@ public class Save {
     private Map<String, Integer> motherRescues = new HashMap<>();
     private Meta meta = new Meta();
 
+    /**
+     * @param worldCount nombre de mondes connus (permet d'initialiser les entrées)
+     */
     public Save(String id, String name, int worldCount) {
         this.id = id;
         this.name = name;
@@ -52,8 +64,8 @@ public class Save {
         meta.updatedAt = now;
     }
 
+    /** @return date/heure courante au format ISO. */
     private String isoNow() {
-        //date et heure actuelle format Iso
         return java.time.ZonedDateTime.now().toString();
     }
 
@@ -71,6 +83,7 @@ public class Save {
         return motherRescues;
     }
 
+    /** Met à jour la date de modification. */
     public void touch() { meta.updatedAt = isoNow(); }
 
     private void initParentStats() {
@@ -87,6 +100,9 @@ public class Save {
         return worldIndex + ":" + diff;
     }
 
+    /**
+     * Met à jour la progression standard (mode progression).
+     */
     public void recordCompletion(int worldIndex, String difficulty, int timeSeconds, Integer pathLen) {
         // mise a jour de la sauvegarde
         WorldProgress wp = progress.get(worldIndex);
@@ -107,6 +123,9 @@ public class Save {
         touch();
     }
 
+    /**
+     * Enregistre un meilleur temps Parent (père/mère).
+     */
     public void recordParentCompletion(int worldIndex, String difficulty, int timeSeconds) {
         if (difficulty == null) return;
         initParentStats();
@@ -120,6 +139,9 @@ public class Save {
         touch();
     }
 
+    /**
+     * @return meilleur temps Parent si disponible (gère rétrocompatibilité).
+     */
     public Integer getParentBestTime(int worldIndex, String difficulty) {
         if (difficulty == null) return null;
         initParentStats();
@@ -131,6 +153,7 @@ public class Save {
         return stats != null ? stats.bestTime : null;
     }
 
+    /** Incrémente le compteur de bébés sauvés pour un monde. */
     public void incrementMotherRescue(int worldIndex) {
         if (worldIndex <= 0) return;
         initMotherStats();
@@ -140,6 +163,7 @@ public class Save {
         touch();
     }
 
+    /** @return nombre de bébés sauvés pour un monde. */
     public int getMotherRescues(int worldIndex) {
         if (worldIndex <= 0) return 0;
         initMotherStats();

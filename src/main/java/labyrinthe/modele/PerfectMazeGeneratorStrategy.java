@@ -4,6 +4,10 @@ package labyrinthe.modele;
  * Stratégie utilisant la génération parfaite (distance minimale).
  */
 public class PerfectMazeGeneratorStrategy implements MazeGeneratorStrategy {
+    /**
+     * Utilise {@link PerfectMazeGenerator} pour imposer une distance minimale
+     * entre l'entrée et la sortie, garantissant un chemin unique.
+     */
     @Override
     public Maze generate(PlayConfig cfg) {
         int w = cfg.width;
@@ -13,5 +17,4 @@ public class PerfectMazeGeneratorStrategy implements MazeGeneratorStrategy {
         return gen.generate(w, h, dist);
     }
 }
-
 

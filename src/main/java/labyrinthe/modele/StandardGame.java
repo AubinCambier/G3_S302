@@ -1,7 +1,14 @@
 package labyrinthe.modele;
 
+/**
+ * Mode de jeu classique : simple wrapper autour de {@link GameBase}.
+ */
 public class StandardGame extends GameBase {
 
+    /**
+     * @param player joueur contrôlé
+     * @param maze   labyrinthe associé
+     */
     public StandardGame(Player player, Maze maze) {
         super(player, maze);
     }
@@ -19,50 +26,5 @@ public class StandardGame extends GameBase {
     @Override
     public boolean isMotherMode() {
         return false;
-    }
-
-    @Override
-    public Maze getMaze() {
-        return super.getMaze();
-    }
-
-    @Override
-    public Player getPlayer() {
-        return super.getPlayer();
-    }
-
-    @Override
-    public int getStep() {
-        return super.getStep();
-    }
-
-    @Override
-    public void setStep(int step) {
-        super.setStep(step);
-    }
-
-    @Override
-    public int getElapsedSeconds() {
-        return super.getElapsedSeconds();
-    }
-
-    @Override
-    public void startTimer() {
-        super.startTimer();
-    }
-
-    @Override
-    public void stopTimer() {
-        super.stopTimer();
-    }
-
-    @Override
-    public boolean isFinished() {
-        return super.isFinished();
-    }
-
-    @Override
-    public String getFormattedTime() {
-        return super.getFormattedTime();
     }
 }

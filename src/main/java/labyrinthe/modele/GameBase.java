@@ -4,6 +4,10 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
+/**
+ * Implémentation de base des modes de jeu : fournit la gestion du joueur,
+ * du labyrinthe, du chronomètre et des indicateurs communs (step, victoire).
+ */
 public abstract class GameBase implements Game {
 
     protected final Player player;
@@ -15,6 +19,10 @@ public abstract class GameBase implements Game {
     protected Timeline timer;
     protected boolean finished = false;
 
+    /**
+     * @param player joueur contrôlé
+     * @param maze   labyrinthe exploré
+     */
     public GameBase(Player player, Maze maze) {
         this.player = player;
         this.maze = maze;

@@ -5,6 +5,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+/**
+ * Ancien profil texte (lecture des CSV monde/*). Conserve la progression simple.
+ */
 public class Profil {
     private String nom;
     private int mondeIndex;
@@ -12,6 +15,7 @@ public class Profil {
     private String monde;
     private int hauteur;
     private int pct;
+
     public Profil(String nom) {
         this.nom = nom;
         this.mondeIndex = 0;
@@ -19,6 +23,7 @@ public class Profil {
         this.monde = "facile.csv";
         miseAJourValeurLabirinthe();
     }
+
     public Profil(String nom, int mondeIndex, int niveauIndex) {
         this.nom = nom;
         this.mondeIndex = mondeIndex;
@@ -91,7 +96,9 @@ public class Profil {
         return hauteur;
     }
 
-    //function rappel durant le le passage a un nouveau niveau fin de metre a jour les characteristic du labyrinthine
+    /**
+     * Lecture des paramètres du labyrinthe à partir du CSV courant.
+     */
     private void miseAJourValeurLabirinthe(){
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(getClass().getResourceAsStream("/monde/" + getMonde()))
@@ -126,6 +133,5 @@ public class Profil {
         }
     }
 }
-
 
 

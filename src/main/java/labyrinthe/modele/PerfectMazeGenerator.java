@@ -5,9 +5,18 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Générateur parfait : creuse des couloirs fins (pas de cycles) et choisit
+ * une sortie suffisamment éloignée de l'entrée.
+ */
 public class PerfectMazeGenerator {
     private final Random rnd = new Random();
 
+    /**
+     * @param width       largeur souhaitée
+     * @param height      hauteur souhaitée
+     * @param minDistance longueur minimale demandée entre entrée et sortie
+     */
     public Maze generate(int width, int height, int minDistance) {
         int w = Math.max(3, width);
         int h = Math.max(3, height);
@@ -185,5 +194,4 @@ public class PerfectMazeGenerator {
 
     private int dist(Position a, Position b) { return Math.abs(a.getX() - b.getX()) + Math.abs(a.getY() - b.getY()); }
 }
-
 

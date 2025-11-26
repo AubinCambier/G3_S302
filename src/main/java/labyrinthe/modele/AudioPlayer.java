@@ -12,7 +12,9 @@ public class AudioPlayer {
     private static MediaPlayer mediaPlayer;
     private static boolean isMuted = false;
 
-    // Joue la musique en boucle
+    /**
+     * Joue la musique en boucle si non muet.
+     */
     public static void playTheme() {
         if (isMuted) return;
 
@@ -38,12 +40,14 @@ public class AudioPlayer {
         }
     }
 
+    /** Coupe la lecture si un MediaPlayer est actif. */
     public static void stop() {
         if (mediaPlayer != null) {
             mediaPlayer.stop();
         }
     }
 
+    /** Active/désactive le mute global et met à jour le MediaPlayer si nécessaire. */
     public static void toggleMute() {
         isMuted = !isMuted;
         if (mediaPlayer != null) {

@@ -2,11 +2,22 @@ package labyrinthe.modele;
 
 import java.util.*;
 
+/**
+ * Générateur historique basé sur un labyrinthe parfait auquel on réinjecte
+ * un pourcentage de murs aléatoires tout en conservant la connectivité.
+ */
 public class MazeGenerator {
 
     private final Random rnd = new Random();
 
-
+    /**
+     * Produit un nouveau labyrinthe aléatoire.
+     *
+     * @param width       largeur souhaitée
+     * @param height      hauteur souhaitée
+     * @param wallPercent pourcentage de murs à réinjecter (borné à 0..100)
+     * @return labyrinthe jouable
+     */
     public Maze generate(int width, int height, int wallPercent) {
         wallPercent = Math.max(0, Math.min(100, wallPercent));
 

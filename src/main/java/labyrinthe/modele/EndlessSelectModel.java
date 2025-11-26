@@ -12,6 +12,7 @@ public class EndlessSelectModel {
     private final PlayConfig[] options = new PlayConfig[3];
     private int selected = 0;
 
+    /** Utilise un {@link Random} interne. */
     public EndlessSelectModel() {
         this(new Random());
     }
@@ -21,6 +22,7 @@ public class EndlessSelectModel {
         regenerateOptions();
     }
 
+    /** Tire trois nouvelles configurations. */
     public void regenerateOptions() {
         int[] modes = new int[]{0, 1, 2, 3, 4}; // 4 = memory mode
         for (int i = modes.length - 1; i > 0; i--) {
@@ -35,22 +37,27 @@ public class EndlessSelectModel {
         selected = 0;
     }
 
+    /** Déplace le curseur (borné entre 0 et 2). */
     public void moveSelection(int delta) {
         selected = Math.max(0, Math.min(2, selected + delta));
     }
 
+    /** @return copie défensive des options présentées. */
     public PlayConfig[] getOptions() {
         return options.clone();
     }
 
+    /** @return indice selectionné. */
     public int getSelectedIndex() {
         return selected;
     }
 
+    /** @return configuration courante. */
     public PlayConfig getSelectedConfig() {
         return options[selected];
     }
 
+    /** @return nombre de labyrinthes terminés (score Endless). */
     public int getFinishedCount() {
         return SaveSession.getLabyrinthFinished();
     }
@@ -93,4 +100,3 @@ public class EndlessSelectModel {
         return minInclusive + rng.nextInt((maxInclusive - minInclusive) + 1);
     }
 }
-

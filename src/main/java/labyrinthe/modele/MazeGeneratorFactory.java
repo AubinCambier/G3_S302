@@ -7,6 +7,12 @@ package labyrinthe.modele;
 public final class MazeGeneratorFactory {
     private MazeGeneratorFactory() {}
 
+    /**
+     * Retourne la stratégie adaptée à la configuration fournie.
+     *
+     * @param cfg configuration de partie (peut être nulle)
+     * @return stratégie de génération parfaite ou aléatoire
+     */
     public static MazeGeneratorStrategy forConfig(PlayConfig cfg) {
         PlayConfig.MazeType type = (cfg != null ? cfg.mazeType : PlayConfig.MazeType.RANDOM);
         if (type == PlayConfig.MazeType.PERFECT) {
@@ -15,5 +21,4 @@ public final class MazeGeneratorFactory {
         return new RandomMazeGeneratorStrategy();
     }
 }
-
 

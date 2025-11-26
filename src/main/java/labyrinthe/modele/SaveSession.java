@@ -1,5 +1,8 @@
 package labyrinthe.modele;
 
+/**
+ * Stockage statique de la session courante (save active, config, stats Endless).
+ */
 public class SaveSession {
 
     private static Save activeSave;
@@ -13,9 +16,18 @@ public class SaveSession {
     private static boolean endlessRerollAvailable = true;
 
 
+    /** Initialise la session avec le manager par défaut en mode progression. */
     public static void set(Save save, int slotIndex) {
         set(save, slotIndex, new SaveManager(), GameProgressMode.PROGRESSION);
     }
+    /**
+     * Initialise la session.
+     *
+     * @param save   sauvegarde active
+     * @param slotIndex index (1-based)
+     * @param manager gestionnaire de slots utilisé
+     * @param mode   mode (progression, parent, memory)
+     */
     public static void set(Save save, int slotIndex, SaveManager manager, GameProgressMode mode) {
         activeSave = save;
         activeSlotIndex = slotIndex;
@@ -37,6 +49,7 @@ public class SaveSession {
     public static PlayConfig getConfig() { return activeConfig; }
 
     // Endless stats
+    /** Incrémente le compteur Endless (utilisé pour afficher la progression). */
     public static void incrementLabyrinthFinished() {
         labyrinthFinished++;
         endlessRerollAvailable = true;
