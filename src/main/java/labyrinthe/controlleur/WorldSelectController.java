@@ -14,21 +14,21 @@ public class WorldSelectController implements KeyController{
         this.view = view;
     }
 
-    /** Garantit que le focus clavier reste sur la vue. */
+    /** Garantit que le focus clavier reste sur la vue pour utiliser les flèches. */
     public void onMouseClicked() { view.requestFocus(); }
 
-    /** Transmet les touches fléchées/Entrée à la vue. */
+    /** Transmet les touches fléchées/Entrée à la vue qui mettra à jour les cartes. */
     public void onKeyPressed(KeyEvent e) { view.handleKey(e); }
 
-    /** Sélectionne directement un monde lorsqu'une tuile est cliquée. */
+    /** Sélectionne directement un monde lorsqu'une tuile est cliquée et met l'UI à jour. */
     public void onSelectWorld(int idx) { view.setSelectedWorld(idx); }
 
-    /** Se déplace dans la rangée. */
+    /** Se déplace dans la rangée et rafraîchit l'indicateur actif. */
     public void onMove(int dir) { view.move(dir); }
 
-    /** Valide le choix courant. */
+    /** Valide le choix courant pour ouvrir la sélection de difficultés. */
     public void onConfirm() { view.confirm(); }
 
-    /** Retourne à l'écran des slots de sauvegarde. */
+    /** Retourne à l'écran des slots de sauvegarde par l'intermédiaire de la vue. */
     public void onBack() { view.backToSaves(); }
 }

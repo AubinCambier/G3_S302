@@ -110,18 +110,23 @@ public class MazeView extends BorderPane implements GameObserver {
 
     private boolean externalControl = false;
 
+    /** Active/désactive l'écoute du clavier propre à MazeView (mode autonome). */
     public void setExternalControl(boolean enabled) { this.externalControl = enabled; }
+    /** @return jeu actuellement représenté. */
     public Game getGame() { return game; }
 
     // Exposed for the view controller
+    /** @return vrai si le clavier est déjà géré par GameScreen. */
     public boolean isExternalControl() { return externalControl; }
 
+    /** Notifie la vue qu'un mouvement a eu lieu via un autre composant pour redessiner. */
     public void onExternalMove() {
         if (game == null) return;
         canvas.draw(game.getMaze(), game.getPlayer());
         statusText.setText("Position " + game.getPlayer().getPosition());
     }
 
+    /** Forcer un redraw manuel depuis l'extérieur. */
     public void redraw() {
         if (game != null) canvas.draw(game.getMaze(), game.getPlayer());
     }
@@ -172,11 +177,13 @@ public class MazeView extends BorderPane implements GameObserver {
     }
 
 
+    /** Accès direct au canvas pour configurer la vue (mode parent). */
     public MazeCanvas getCanvas() { return canvas; }
 
 
     private URL must(String path) { return labyrinthe.modele.ResourceUtils.must(path); }
     // Observer callbacks
+    /** Prépare le canvas (mode globale/locale) lors d’une nouvelle partie. */
     @Override
     public void onGameCreated(Object obj) {
         if (!(obj instanceof Game g)) return;
@@ -212,6 +219,7 @@ public class MazeView extends BorderPane implements GameObserver {
         startUITimer();
         requestFocus();
     }
+    /** Rafraîchit le canvas et les labels lorsque le joueur se déplace. */
     @Override
     public void onPlayerMoved(Object obj) {
         if (!(obj instanceof Game g)) return;
@@ -228,6 +236,7 @@ public class MazeView extends BorderPane implements GameObserver {
         canvas.draw(game.getMaze(), game.getPlayer());
         statusText.setText("Position " + game.getPlayer().getPosition());
     }
+    /** Affiche la popup de victoire (ou laisse la vue locale le faire en mode duo). */
     @Override
     public void onGameWon(Object obj) {
         if (!(obj instanceof Game g)) return;

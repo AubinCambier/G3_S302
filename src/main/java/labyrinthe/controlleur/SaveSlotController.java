@@ -16,7 +16,7 @@ public class SaveSlotController implements KeyController{
         this.view = view;
     }
 
-    /** Maintient le focus sur la vue lorsqu'on clique. */
+    /** Maintient le focus sur la vue lorsqu'on clique pour continuer à capter les raccourcis. */
     public void onMouseClicked() {
         // keep view behaviour (request focus)
         view.requestFocus();
@@ -24,6 +24,7 @@ public class SaveSlotController implements KeyController{
 
     @Override
     public void onKeyPressed(KeyEvent e) {
+        // délègue à la vue pour mettre à jour la sélection, éditer ou supprimer un slot
         view.handleKey(e);
     }
 }

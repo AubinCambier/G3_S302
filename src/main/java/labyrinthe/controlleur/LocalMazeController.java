@@ -19,15 +19,15 @@ public class LocalMazeController implements KeyController{
         this.gameController = gameController;
     }
 
-    /** Garantit que la vue locale récupère le focus après un clic. */
+    /** Garantit que la vue locale récupère le focus après un clic pour continuer à recevoir les touches. */
     public void onMouseClicked() { view.requestFocus(); }
 
     @Override
     public void onKeyPressed(KeyEvent e) { view.handleKey(e); }
 
-    /** Passe à la caméra globale. */
+    /** Demande à la vue de repasser en affichage global (utile sur GameScreen). */
     public void onSwitchToGlobal() { view.switchToGlobal(); }
 
-    /** Demande un retour au menu principal via la popup de confirmation. */
+    /** Ouvre la popup de confirmation intégrée à la vue pour revenir au menu principal. */
     public void onBackToMenu() { view.askBackToMenu(); }
 }

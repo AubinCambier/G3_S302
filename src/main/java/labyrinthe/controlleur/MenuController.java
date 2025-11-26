@@ -50,6 +50,7 @@ public class MenuController {
         stage.setFullScreenExitHint("");
     }
 
+    /** Prépare une session Memory Game et bascule vers l'écran de jeu dédié. */
     public void onMemory() {
         SaveSession.set(null, -1, new labyrinthe.modele.SaveManager(), GameProgressMode.MEMORY);
 
@@ -61,6 +62,7 @@ public class MenuController {
         stage.setFullScreenExitHint("");
     }
 
+    /** Charge la vue de sélection Endless permettant de lancer des parties infinies. */
     public void onEndless() {
         EndlessSelectView endless = new EndlessSelectView();
         SceneUtils.replaceRoot(stage, endless, 900, 700);

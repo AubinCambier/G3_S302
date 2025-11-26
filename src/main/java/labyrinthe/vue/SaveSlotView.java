@@ -82,6 +82,10 @@ public class SaveSlotView extends BorderPane {
         KeyEventUtils.bindSceneKeyHandler(this, sceneKeyHandler);
     }
 
+    /**
+     * Décode les flèches, Entrée, Échap et Suppr pour manipuler les slots
+     * et met à jour l'UI en conséquence.
+     */
     public void handleKey(KeyEvent e) {
         if (e.getCode() == KeyCode.ESCAPE) { backToMenu(); e.consume(); return; }
         if (e.getCode() == KeyCode.UP) { moveSelection(-1); e.consume(); return; }
@@ -90,6 +94,7 @@ public class SaveSlotView extends BorderPane {
         if (e.getCode() == KeyCode.ENTER) { activateSelected(); e.consume(); return; }
     }
 
+    /** Recharge entièrement la liste des slots affichés (curseur compris). */
     public void refreshSlots() {
         slotsBox.getChildren().clear();
         for (int i = 0; i < saveManager.getSlotCount(); i++) {
@@ -114,11 +119,13 @@ public class SaveSlotView extends BorderPane {
         }
     }
 
+    /** Déplace la sélection visuelle et reconstruit les éléments pour refléter le curseur. */
     public void moveSelection(int dir) {
         selectedIndex = Math.max(0, Math.min(saveManager.getSlotCount() - 1, selectedIndex + dir));
         refreshSlots();
     }
 
+    /** Ouvre un popup de confirmation et supprime le slot si l'utilisateur valide. */
     public void deleteSelected() {
         Optional<Save> s = saveManager.loadSlot(selectedIndex + 1);
         if (s.isEmpty()) return;
@@ -129,6 +136,10 @@ public class SaveSlotView extends BorderPane {
         }, () -> {});
     }
 
+    /**
+     * Active le slot actuel : création (avec prompt) s'il est vide, sinon chargement puis
+     * bascule vers l'écran WorldSelect.
+     */
     public void activateSelected() {
         Optional<Save> s = saveManager.loadSlot(selectedIndex + 1);
         if (s.isEmpty()) {
@@ -144,6 +155,7 @@ public class SaveSlotView extends BorderPane {
         }
     }
 
+    /** Installe la sauvegarde dans la session et remplace la scène par l'écran monde. */
     public void goWorldSelect(Save save) {
         Stage s = (Stage) getScene().getWindow();
         labyrinthe.modele.SaveSession.set(save, selectedIndex + 1, saveManager, mode);
@@ -154,6 +166,7 @@ public class SaveSlotView extends BorderPane {
 
     public String promptName() { return null; }
 
+    /** Retourne au menu principal en réutilisant la même scène/window. */
     public void backToMenu() {
         Stage s = (Stage) getScene().getWindow();
         Menu menu = new Menu(s, false);

@@ -159,6 +159,7 @@ public class GameScreen extends BorderPane {
     }
 
     // Doit être appelée une fois la partie prête dans MazeView
+    /** Fixe le {@link Game} observé afin de rafraîchir les labels et canvases. */
     public void attachGame(Game game) {
         controller.setGame(game);
 
@@ -262,6 +263,9 @@ public class GameScreen extends BorderPane {
         });
     }
 
+    /**
+     * Traite les raccourcis propres à l'écran (switch vue, retour menu, régénération libre).
+     */
     public void onKey(KeyEvent e) {
         // Gérer la touche Escape pour retour au menu
         if (e.getCode() == KeyCode.ESCAPE) {
@@ -284,11 +288,17 @@ public class GameScreen extends BorderPane {
         }
     }
 
+    /** @return true si l'écran actuel correspond au mode libre (formulaire visible). */
     public boolean isFreeModeView() { return estLibre; }
+    /** Valeur saisie pour la largeur utilisée lors de la régénération. */
     public String getWidthText() { return widthField.getText(); }
+    /** Valeur saisie pour la hauteur utilisée lors de la régénération. */
     public String getHeightText() { return heightField.getText(); }
+    /** Pourcentage de murs saisi (mode aléatoire). */
     public String getWallPctText() { return wallPctField.getText(); }
+    /** Distance minimale saisie (mode parfait). */
     public String getMinDistText() { return minDistField.getText(); }
+    /** @return index sélectionné dans la combo (0 = aléatoire, 1 = parfait). */
     public int getTypeIndex() { return typeBox.getSelectionModel().getSelectedIndex(); }
 
     private URL must(String path) { return labyrinthe.modele.ResourceUtils.must(path); }
@@ -301,9 +311,7 @@ public class GameScreen extends BorderPane {
         return Math.max(min, Math.min(max, v));
     }
 
-    /**
-     * Récupère les paramètres actuels du labyrinthe depuis les champs de saisie.
-     */
+    /** Rassemble les paramètres du formulaire pour relancer rapidement un labyrinthe libre. */
     public int[] getCurrentMazeParams() {
         if (!estLibre) return null;
         int w = parseOrDefault(widthField.getText(), 15);
@@ -323,4 +331,3 @@ public class GameScreen extends BorderPane {
         }, () -> {});
     }
 }
-
