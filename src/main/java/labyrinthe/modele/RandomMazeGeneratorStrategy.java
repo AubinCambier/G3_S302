@@ -10,9 +10,9 @@ public class RandomMazeGeneratorStrategy implements MazeGeneratorStrategy {
      */
     @Override
     public Maze generate(PlayConfig cfg) {
-        int w = cfg.width;
-        int h = cfg.height;
-        int pct = cfg.wallPercent;
+        int w = cfg.getWidth();
+        int h = cfg.getHeight();
+        int pct = cfg.getWallPercent();
         MazeGenerator gen = new MazeGenerator();
         return gen.generate(w, h, pct);
     }

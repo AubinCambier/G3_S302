@@ -149,9 +149,9 @@ public class DefaultGameController implements GameController {
         int w = width, h = height, pct = wallPercent;
 
         if (!estLibre && cfg != null) {
-            w = cfg.width;
-            h = cfg.height;
-            pct = cfg.wallPercent;
+            w = cfg.getWidth();
+            h = cfg.getHeight();
+            pct = cfg.getWallPercent();
         }
 
         PlayConfig effective = (cfg != null
@@ -166,7 +166,7 @@ public class DefaultGameController implements GameController {
 
         this.game = newGame;
 
-        game.setStep(effective.stageStep);
+        game.setStep(effective.getStageStep());
 
         notifyGameCreated(game);
         game.startTimer();
@@ -199,17 +199,17 @@ public class DefaultGameController implements GameController {
         PlayConfig effective;
         if (cfg == null) {
             effective = new PlayConfig(0, "parent", 15, 15, PlayConfig.MazeType.PERFECT, 30, null, 3, null);
-        } else if (cfg.mazeType != PlayConfig.MazeType.PERFECT) {
+        } else if (cfg.getMazeType() != PlayConfig.MazeType.PERFECT) {
             effective = new PlayConfig(
-                    cfg.worldIndex,
-                    cfg.difficulty,
-                    cfg.width,
-                    cfg.height,
+                    cfg.getWorldIndex(),
+                    cfg.getDifficulty(),
+                    cfg.getWidth(),
+                    cfg.getHeight(),
                     PlayConfig.MazeType.PERFECT,
-                    cfg.wallPercent,
-                    cfg.minDistance,
-                    cfg.stageStep,
-                    cfg.visionRadius
+                    cfg.getWallPercent(),
+                    cfg.getMinDistance(),
+                    cfg.getStageStep(),
+                    cfg.getVisionRadius()
             );
         } else {
             effective = cfg;
@@ -225,7 +225,7 @@ public class DefaultGameController implements GameController {
         parentGame.setEnfantPosition(maze.getExit());
 
         this.game = parentGame;
-        game.setStep(effective.stageStep);
+        game.setStep(effective.getStageStep());
 
         notifyGameCreated(game);
         game.startTimer();
@@ -243,7 +243,7 @@ public class DefaultGameController implements GameController {
         Player player = new Player("MemoryPlayer", maze.getEntry());
 
         this.game = new MemoryGame(player, maze);
-        this.game.setStep(cfg.stageStep); // Important pour l'affichage initial
+        this.game.setStep(cfg.getStageStep()); // Important pour l'affichage initial
 
         notifyGameCreated(game);
         game.startTimer();
@@ -266,18 +266,18 @@ public class DefaultGameController implements GameController {
             if (cfgDone != null && active != null) {
                 if (game != null && game.isModeParent()) {
                     if (game.isMotherMode()) {
-                        active.incrementMotherRescue(cfgDone.worldIndex);
+                        active.incrementMotherRescue(cfgDone.getWorldIndex());
                     } else {
                         active.recordParentCompletion(
-                                cfgDone.worldIndex,
-                                cfgDone.difficulty,
+                                cfgDone.getWorldIndex(),
+                                cfgDone.getDifficulty(),
                                 game.getElapsedSeconds()
                         );
                     }
                 } else {
                     active.recordCompletion(
-                            cfgDone.worldIndex,
-                            cfgDone.difficulty,
+                            cfgDone.getWorldIndex(),
+                            cfgDone.getDifficulty(),
                             game.getElapsedSeconds(),
                             null
                     );

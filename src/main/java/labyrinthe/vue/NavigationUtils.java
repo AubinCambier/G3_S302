@@ -28,13 +28,13 @@ public final class NavigationUtils {
                 return;
             }
             // Progression / other modes
-            if (cfg != null && ("endless".equalsIgnoreCase(cfg.difficulty) ||
-                    ("memory".equalsIgnoreCase(cfg.difficulty) && cfg.worldIndex == 0))) {
+            if (cfg != null && ("endless".equalsIgnoreCase(cfg.getDifficulty()) ||
+                    ("memory".equalsIgnoreCase(cfg.getDifficulty()) && cfg.getWorldIndex() == 0))) {
                 SaveSession.incrementLabyrinthFinished();
                 EndlessSelectView endless = new EndlessSelectView();
                 SceneUtils.replaceRoot(stage, endless, stage.getScene().getWidth(), stage.getScene().getHeight());
                 return;
-            } else if (cfg != null && "memory".equalsIgnoreCase(cfg.difficulty)) {
+            } else if (cfg != null && "memory".equalsIgnoreCase(cfg.getDifficulty())) {
                 Menu menu = new Menu(stage, false);
                 SceneUtils.replaceRoot(stage, menu, stage.getScene().getWidth(), stage.getScene().getHeight());
                 return;
@@ -46,4 +46,3 @@ public final class NavigationUtils {
         });
     }
 }
-

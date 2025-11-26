@@ -54,9 +54,9 @@ public class GameScreenController implements KeyController{
                 labyrinthe.modele.SaveSession.setConfig(freeCfg);
             }
         } else if (cfg != null) {
-            w = cfg.width;
-            h = cfg.height;
-            pct = cfg.wallPercent;
+            w = cfg.getWidth();
+            h = cfg.getHeight();
+            pct = cfg.getWallPercent();
         } else {
             w = 15; h = 15; pct = 30;
         }

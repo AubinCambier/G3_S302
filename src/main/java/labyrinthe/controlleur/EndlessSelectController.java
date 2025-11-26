@@ -121,13 +121,13 @@ public class EndlessSelectController implements KeyController {
         cursor.setStyle("-fx-font-size: 26px;");
 
         String modeLabel;
-        if ("memory".equals(cfg.difficulty)) {
+        if ("memory".equals(cfg.getDifficulty())) {
             modeLabel = "Memory Game";
-        } else if (cfg.stageStep == 6) {
+        } else if (cfg.getStageStep() == 6) {
             modeLabel = "Vue gérérale avec brouillard";
-        } else if (cfg.stageStep == 5) {
+        } else if (cfg.getStageStep() == 5) {
             modeLabel = "Vue local";
-        } else if (cfg.stageStep == 4) {
+        } else if (cfg.getStageStep() == 4) {
             modeLabel = "Vue global";
         } else {
             modeLabel = "Vue générale";
@@ -135,20 +135,20 @@ public class EndlessSelectController implements KeyController {
 
         StringBuilder sb = new StringBuilder();
         sb.append(modeLabel).append("\n");
-        if ("memory".equals(cfg.difficulty)) {
+        if ("memory".equals(cfg.getDifficulty())) {
             sb.append("Mode Mémoire\n");
-            sb.append("Taille: ").append(cfg.width).append("x").append(cfg.height).append("\n");
+            sb.append("Taille: ").append(cfg.getWidth()).append("x").append(cfg.getHeight()).append("\n");
             sb.append("Mémorisez puis trouvez!");
         } else {
-            sb.append("Type: ").append(cfg.mazeType == MazeType.PERFECT ? "Parfait" : "Aléatoire").append("\n");
-            sb.append("Taille: ").append(cfg.width).append("x").append(cfg.height).append("\n");
-            if (cfg.mazeType == MazeType.PERFECT) {
-                sb.append("Distance: ").append(cfg.minDistance == null ? "?" : cfg.minDistance).append("\n");
+            sb.append("Type: ").append(cfg.getMazeType() == MazeType.PERFECT ? "Parfait" : "Aléatoire").append("\n");
+            sb.append("Taille: ").append(cfg.getWidth()).append("x").append(cfg.getHeight()).append("\n");
+            if (cfg.getMazeType() == MazeType.PERFECT) {
+                sb.append("Distance: ").append(cfg.getMinDistance() == null ? "?" : cfg.getMinDistance()).append("\n");
             } else {
-                sb.append("Murs: ").append(cfg.wallPercent).append("%").append("\n");
+                sb.append("Murs: ").append(cfg.getWallPercent()).append("%").append("\n");
             }
-            if ((cfg.stageStep == 5 || cfg.stageStep == 6) && cfg.visionRadius != null) {
-                sb.append("Vision: ").append(cfg.visionRadius).append("\n");
+            if ((cfg.getStageStep() == 5 || cfg.getStageStep() == 6) && cfg.getVisionRadius() != null) {
+                sb.append("Vision: ").append(cfg.getVisionRadius()).append("\n");
             }
         }
         String title = sb.toString().trim();
@@ -167,7 +167,7 @@ public class EndlessSelectController implements KeyController {
         SaveSession.setConfig(selected);
         
         // Si c'est le mode memory, configurer SaveSession pour le mode memory
-        if ("memory".equals(selected.difficulty)) {
+        if ("memory".equals(selected.getDifficulty())) {
             SaveSession.set(null, -1, new labyrinthe.modele.SaveManager(), labyrinthe.modele.GameProgressMode.MEMORY);
         }
         

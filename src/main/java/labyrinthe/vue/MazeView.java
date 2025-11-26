@@ -195,19 +195,19 @@ public class MazeView extends BorderPane implements GameObserver {
 
         PlayConfig cfg = SaveSession.getConfig();
         if (cfg != null) {
-            if (cfg.stageStep == 5) {
+            if (cfg.getStageStep() == 5) {
                 canvas.setViewMode(MazeCanvas.ViewMode.LOCAL);
-                int vr = (cfg.visionRadius != null ? cfg.visionRadius : 3);
+                int vr = (cfg.getVisionRadius() != null ? cfg.getVisionRadius() : 3);
                 canvas.setVisionRadius(vr);
                 canvas.setFogOfWarEnabled(true);
             } else {
                 canvas.setViewMode(MazeCanvas.ViewMode.GLOBAL);
             }
 
-            if (cfg.stageStep == 6) {
+            if (cfg.getStageStep() == 6) {
                 canvas.setGlobalMapMode(true);
                 Position p = game.getPlayer().getPosition();
-                int vr = (cfg.visionRadius != null ? cfg.visionRadius : 2);
+                int vr = (cfg.getVisionRadius() != null ? cfg.getVisionRadius() : 2);
                 canvas.markVisibleRadius(game.getMaze(), p.getX(), p.getY(), vr);
             } else {
                 canvas.setGlobalMapMode(false);
@@ -227,9 +227,9 @@ public class MazeView extends BorderPane implements GameObserver {
         if (game == null) return;
 
         PlayConfig cfg = SaveSession.getConfig();
-        if (cfg != null && cfg.stageStep == 6) {
+        if (cfg != null && cfg.getStageStep() == 6) {
             Position p = game.getPlayer().getPosition();
-            int vr = (cfg.visionRadius != null ? cfg.visionRadius : 2);
+            int vr = (cfg.getVisionRadius() != null ? cfg.getVisionRadius() : 2);
             canvas.markVisibleRadius(game.getMaze(), p.getX(), p.getY(), vr);
         }
 

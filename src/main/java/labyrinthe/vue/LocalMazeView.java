@@ -153,8 +153,8 @@ public class LocalMazeView extends BorderPane implements GameObserver {
         canvas.resetMemory(this.game.getMaze());
         canvas.setStageStep(this.game.getStep());
         labyrinthe.modele.PlayConfig cfg = labyrinthe.modele.SaveSession.getConfig();
-        if (cfg != null && cfg.visionRadius != null) {
-            canvas.setVisionRadius(Math.max(1, cfg.visionRadius));
+        if (cfg != null && cfg.getVisionRadius() != null) {
+            canvas.setVisionRadius(Math.max(1, cfg.getVisionRadius()));
         }
         canvas.draw(this.game.getMaze(), this.game.getPlayer());
 

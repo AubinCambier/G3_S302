@@ -14,11 +14,10 @@ public final class MazeGeneratorFactory {
      * @return stratégie de génération parfaite ou aléatoire
      */
     public static MazeGeneratorStrategy forConfig(PlayConfig cfg) {
-        PlayConfig.MazeType type = (cfg != null ? cfg.mazeType : PlayConfig.MazeType.RANDOM);
+        PlayConfig.MazeType type = (cfg != null ? cfg.getMazeType() : PlayConfig.MazeType.RANDOM);
         if (type == PlayConfig.MazeType.PERFECT) {
             return new PerfectMazeGeneratorStrategy();
         }
         return new RandomMazeGeneratorStrategy();
     }
 }
-

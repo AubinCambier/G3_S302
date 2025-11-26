@@ -175,8 +175,8 @@ public class GameScreen extends BorderPane {
 
         // Créer une nouvelle vue locale selon l'étape / mode
         PlayConfig cfg = SaveSession.getConfig();
-        int stage = (cfg != null ? cfg.stageStep : (estLibre ? 3 : 1));
-        boolean isMemory = (game instanceof MemoryGame) || (cfg != null && "memory".equalsIgnoreCase(cfg.difficulty)) || SaveSession.getProgressMode() == GameProgressMode.MEMORY;
+        int stage = (cfg != null ? cfg.getStageStep() : (estLibre ? 3 : 1));
+        boolean isMemory = (game instanceof MemoryGame) || (cfg != null && "memory".equalsIgnoreCase(cfg.getDifficulty())) || SaveSession.getProgressMode() == GameProgressMode.MEMORY;
         boolean enableLocal;
         if (isMemory && game instanceof MemoryGame mg) {
             // Ne pas créer la vue locale pendant la phase de mémorisation

@@ -9,27 +9,27 @@ public class PlayConfig {
     public enum MazeType { RANDOM, PERFECT }
 
     /** Monde sélectionné (1..6). */
-    public final int worldIndex;
+    private final int worldIndex;
     /** Difficulté texte ("easy", "medium", "hard"). */
-    public final String difficulty;
+    private final String difficulty;
     /** Largeur du labyrinthe. */
-    public final int width;
+    private final int width;
     /** Hauteur du labyrinthe. */
-    public final int height;
+    private final int height;
 
     /** Pourcentage de murs utilisé par la génération RANDOM. */
-    public final int wallPercent;
+    private final int wallPercent;
 
     /** Distance minimale entrée-sortie pour la génération PERFECT. */
-    public final Integer minDistance;
+    private final Integer minDistance;
 
     /** Étape/monde utilisé dans l'UI (animation des flammes). */
-    public final int stageStep;
+    private final int stageStep;
     /** Rayon de vision éventuel pour le brouillard. */
-    public final Integer visionRadius;
+    private final Integer visionRadius;
 
     /** Type de générateur à utiliser. */
-    public final MazeType mazeType;
+    private final MazeType mazeType;
 
     /**
      * Raccourci pour les configurations aléatoires.
@@ -50,5 +50,14 @@ public class PlayConfig {
         this.stageStep = stageStep;
         this.visionRadius = visionRadius;
     }
-}
 
+    public int getWorldIndex() { return worldIndex; }
+    public String getDifficulty() { return difficulty; }
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
+    public int getWallPercent() { return wallPercent; }
+    public Integer getMinDistance() { return minDistance; }
+    public int getStageStep() { return stageStep; }
+    public Integer getVisionRadius() { return visionRadius; }
+    public MazeType getMazeType() { return mazeType; }
+}
