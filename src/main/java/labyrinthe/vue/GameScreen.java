@@ -23,7 +23,8 @@ import labyrinthe.controlleur.GameScreenController;
 import labyrinthe.modele.*;
 
 /**
- * Affiche deux vues : globale (grande) et locale (petite) côte à côte.
+ * Écran principal de jeu : assemble la vue globale et la vue locale, propose la
+ * barre de paramètres du mode libre et relaie les commandes vers le GameScreenController.
  */
 public class GameScreen extends BorderPane {
     private final boolean estLibre;
@@ -322,5 +323,4 @@ public class GameScreen extends BorderPane {
         }, () -> {});
     }
 }
-
 

@@ -17,6 +17,10 @@ import labyrinthe.modele.SceneUtils;
 
 import java.net.URL;
 
+/**
+ * Vue locale du mode Parent : affiche le labyrinthe vu par le parent, les sprites
+ * spécifiques et observe le GameController pour rester synchronisée.
+ */
 public class LocalMazeParentView extends BorderPane implements GameObserver {
 
     private final GameController controller;

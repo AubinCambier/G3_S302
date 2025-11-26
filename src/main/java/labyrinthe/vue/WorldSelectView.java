@@ -19,6 +19,10 @@ import labyrinthe.modele.SaveManager;
 
 import java.net.URL;
 
+/**
+ * Écran de sélection des mondes : affiche la progression d'une sauvegarde,
+ * construit la configuration choisie et redirige vers DifficultySelectView.
+ */
 public class WorldSelectView extends BorderPane {
 
     private final Save save;

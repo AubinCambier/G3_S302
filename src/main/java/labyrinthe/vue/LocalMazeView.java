@@ -20,6 +20,10 @@ import javafx.util.Duration;
 
 import java.net.URL;
 
+/**
+ * Vue locale standard : affiche le labyrinthe en plein écran avec minuterie,
+ * brouillard éventuel et relie les entrées clavier au GameController.
+ */
 public class LocalMazeView extends BorderPane implements GameObserver {
 
     private final boolean estLibre;
@@ -191,5 +195,4 @@ public class LocalMazeView extends BorderPane implements GameObserver {
         uiTimer.play();
     }
 }
-
 

@@ -8,6 +8,9 @@ import javafx.scene.Parent;
 
 import java.util.Objects;
 
+/**
+ * Application utilitaire permettant de prévisualiser WorldSelectView.fxml isolément.
+ */
 public class TestWorldSelect extends Application {
     @Override
     public void start(Stage stage) throws Exception {

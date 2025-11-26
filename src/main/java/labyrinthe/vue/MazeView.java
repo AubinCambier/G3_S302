@@ -18,6 +18,10 @@ import labyrinthe.modele.*;
 
 import java.net.URL;
 
+/**
+ * Vue globale du labyrinthe : rend la grille principale, affiche le timer/statut
+ * et observe n'importe quel Game (standard, parent, memory).
+ */
 public class MazeView extends BorderPane implements GameObserver {
     private final boolean estLibre;
     private final GameController controller;

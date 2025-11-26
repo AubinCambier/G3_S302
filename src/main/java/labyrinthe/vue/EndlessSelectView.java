@@ -17,7 +17,8 @@ import java.net.URL;
 import java.util.function.Function;
 
 /**
- * EndlessSelectView construit la view pour la sélection des options en mode infini.
+ * Vue de sélection du mode Endless : présente trois configurations générées aléatoirement,
+ * affiche le score courant et gère les interactions clavier/souris via le contrôleur dédié.
  */
 public class EndlessSelectView extends BorderPane {
 

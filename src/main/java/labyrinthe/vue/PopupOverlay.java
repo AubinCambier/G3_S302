@@ -18,7 +18,8 @@ import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 /**
- * Popup personnalisé qui permet de ne plus avoir de bug en plein ecran
+ * Système de popups plein écran (info/confirm/prompt) qui remplace la scène active
+ * sans quitter le mode fullscreen et uniformise le style des dialogues.
  */
 public final class PopupOverlay {
 

@@ -17,6 +17,10 @@ import labyrinthe.modele.SaveManager;
 import java.net.URL;
 import java.util.Optional;
 
+/**
+ * Liste les slots de sauvegarde (progression ou parent) avec navigation clavier
+ * et connecte le choix à SaveSlotController pour charger/supprimer les profils.
+ */
 public class SaveSlotView extends BorderPane {
 
     private final SaveManager saveManager;

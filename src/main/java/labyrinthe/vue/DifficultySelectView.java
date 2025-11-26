@@ -18,6 +18,10 @@ import labyrinthe.modele.PlayConfigPresets;
 
 import java.net.URL;
 
+/**
+ * Écran de choix de difficulté : affiche les trois cartes easy/medium/hard pour un monde donné,
+ * met en avant la progression de la sauvegarde et délègue les interactions au contrôleur.
+ */
 public class DifficultySelectView extends BorderPane {
 
     // Utilisé par WorldSelectView pour construire rapidement une PlayConfig parent/mère
@@ -193,4 +197,3 @@ public class DifficultySelectView extends BorderPane {
         return url;
     }
 }
-
