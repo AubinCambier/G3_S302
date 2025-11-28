@@ -25,6 +25,7 @@ public class MenuController {
 
     /** Lance le mode libre avec le formulaire de génération. */
     public void onLibre() {
+        SaveSession.setProgressMode(GameProgressMode.PROGRESSION);
         GameScreen screen = new GameScreen(true);
         SceneUtils.replaceRoot(stage, screen, 900, 700);
         stage.setTitle("Mode Libre");
@@ -34,6 +35,7 @@ public class MenuController {
 
     /** Ouvre l'écran des sauvegardes de progression. */
     public void onProgression() {
+        SaveSession.setProgressMode(GameProgressMode.PROGRESSION);
         SaveSlotView saves = new SaveSlotView();
         SceneUtils.replaceRoot(stage, saves, 900, 700);
         stage.setTitle("Progression");
@@ -64,6 +66,7 @@ public class MenuController {
 
     /** Charge la vue de sélection Endless permettant de lancer des parties infinies. */
     public void onEndless() {
+        SaveSession.setProgressMode(GameProgressMode.PROGRESSION);
         EndlessSelectView endless = new EndlessSelectView();
         SceneUtils.replaceRoot(stage, endless, 900, 700);
         stage.setTitle("Mode Endless");

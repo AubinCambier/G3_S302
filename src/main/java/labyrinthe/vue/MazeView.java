@@ -194,7 +194,14 @@ public class MazeView extends BorderPane implements GameObserver {
         canvas.setStageStep(game.getStep());
 
         PlayConfig cfg = SaveSession.getConfig();
-        if (cfg != null) {
+        boolean isMemoryMode = (game instanceof MemoryGame)
+                || (cfg != null && "memory".equalsIgnoreCase(cfg.getDifficulty()))
+                || SaveSession.getProgressMode() == GameProgressMode.MEMORY;
+        if (isMemoryMode) {
+            canvas.setViewMode(MazeCanvas.ViewMode.GLOBAL);
+            canvas.setFogOfWarEnabled(false);
+            canvas.setGlobalMapMode(false);
+        } else if (cfg != null) {
             if (cfg.getStageStep() == 5) {
                 canvas.setViewMode(MazeCanvas.ViewMode.LOCAL);
                 int vr = (cfg.getVisionRadius() != null ? cfg.getVisionRadius() : 3);
@@ -212,6 +219,9 @@ public class MazeView extends BorderPane implements GameObserver {
             } else {
                 canvas.setGlobalMapMode(false);
             }
+        } else {
+            canvas.setViewMode(MazeCanvas.ViewMode.GLOBAL);
+            canvas.setGlobalMapMode(false);
         }
 
         canvas.draw(game.getMaze(), game.getPlayer());

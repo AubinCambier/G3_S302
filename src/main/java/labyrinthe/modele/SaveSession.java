@@ -32,15 +32,18 @@ public class SaveSession {
         activeSave = save;
         activeSlotIndex = slotIndex;
         activeManager = manager;
-        progressMode = mode;
-        if (mode != GameProgressMode.PARENT) {
-            parentMotherMode = false;
-        }
+        setProgressMode(mode);
     }
     public static Save get() { return activeSave; }
     public static int getSlotIndex() { return activeSlotIndex; }
     public static SaveManager getManager() { return activeManager; }
     public static GameProgressMode getProgressMode() { return progressMode; }
+    public static void setProgressMode(GameProgressMode mode) {
+        progressMode = (mode == null ? GameProgressMode.PROGRESSION : mode);
+        if (progressMode != GameProgressMode.PARENT) {
+            parentMotherMode = false;
+        }
+    }
     public static void setParentMotherMode(boolean motherMode) { parentMotherMode = motherMode; }
     public static boolean isParentMotherMode() { return parentMotherMode; }
 

@@ -169,6 +169,8 @@ public class EndlessSelectController implements KeyController {
         // Si c'est le mode memory, configurer SaveSession pour le mode memory
         if ("memory".equals(selected.getDifficulty())) {
             SaveSession.set(null, -1, new labyrinthe.modele.SaveManager(), labyrinthe.modele.GameProgressMode.MEMORY);
+        } else {
+            SaveSession.setProgressMode(labyrinthe.modele.GameProgressMode.PROGRESSION);
         }
         
         Stage s = (Stage) view.getScene().getWindow();
