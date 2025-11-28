@@ -4,8 +4,7 @@ import javafx.scene.input.KeyEvent;
 import labyrinthe.vue.DifficultySelectView;
 
 /**
- * Contrôleur léger pour {@link DifficultySelectView} : garde le focus clavier
- * et délègue à la vue les actions utilisateur (navigation, lancement, retour).
+ * Contrôleur léger pour {@link DifficultySelectView} : relaie les événements UI vers la vue ou le modèle.
  */
 public class DifficultySelectController implements KeyController{
     private final DifficultySelectView view;
@@ -15,26 +14,20 @@ public class DifficultySelectController implements KeyController{
         this.view = view;
     }
 
-    /**
-     * Rappelée lors d'un clic afin de redonner le focus à la vue pour
-     * que les touches fléchées continuent de fonctionner.
-     */
+    /** Redonne le focus clavier à la vue lorsque l'utilisateur clique dans la zone. */
     public void onMouseClicked() {
         view.requestFocus();
     }
 
-    /**
-     * Transmet l'événement brut pour que la vue décode les flèches/Entrée/Echap
-     * et mette à jour l'affichage (sélection, validation, retour).
-     */
+    /** Transmet les événements clavier bruts pour gérer les raccourcis. */
     public void onKeyPressed(KeyEvent e) {
         view.handleKey(e);
     }
 
-    /** Déplace explicitement la sélection d'une carte et rafraîchit les aperçus. */
+    /** Déplace la sélection horizontalement. */
     public void onMove(int dir) { view.move(dir); }
-    /** Lance la partie avec la difficulté actuellement surlignée. */
+    /** Valide la difficulté choisie et lance la partie. */
     public void onStart() { view.startGame(); }
-    /** Demande à la vue de revenir vers l'écran de sélection des mondes. */
+    /** Revient à l'écran de sélection des mondes. */
     public void onBack() { view.backToWorlds(); }
 }

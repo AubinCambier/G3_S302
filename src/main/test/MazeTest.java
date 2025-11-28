@@ -2,6 +2,7 @@ import labyrinthe.modele.Maze;
 import labyrinthe.modele.MazeGenerator;
 import labyrinthe.modele.Player;
 import labyrinthe.modele.Position;
+import labyrinthe.test.TestUtils;
 import org.junit.jupiter.api.*;
 
 import java.util.LinkedList;

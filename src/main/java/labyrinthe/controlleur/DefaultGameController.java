@@ -260,14 +260,10 @@ public class DefaultGameController implements GameController {
         game.stopTimer();
 
         if (!estLibre) {
-            //Recupere la config de partie en cours
             PlayConfig cfgDone = sessionContext.getConfig();
-            // Va chercher la sauvegarde actuellement chargée.
             Save active = sessionContext.getActiveSave();
 
-            //Vérifie que la config et la sauvegarde existent avant d’écrire quoi que ce soit
             if (cfgDone != null && active != null) {
-                //test du mode Parent
                 if (game != null && game.isModeParent()) {
                     if (game.isMotherMode()) {
                         active.incrementMotherRescue(cfgDone.getWorldIndex());
@@ -278,7 +274,6 @@ public class DefaultGameController implements GameController {
                                 game.getElapsedSeconds()
                         );
                     }
-                    //test du mode libre
                 } else {
                     active.recordCompletion(
                             cfgDone.getWorldIndex(),

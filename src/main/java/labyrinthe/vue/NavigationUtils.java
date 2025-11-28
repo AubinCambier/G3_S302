@@ -4,8 +4,7 @@ import javafx.stage.Stage;
 import labyrinthe.modele.*;
 
 /**
- * Utilitaires de navigation : encapsulent les transitions entre scènes/vue
- * (victoire, retours menu, endless, etc.) pour éviter les duplications.
+ * Code qui gère la navigation entre les différentes vues. (pour éviter d'avoir à dupliquer le code)
  */
 public final class NavigationUtils {
     private NavigationUtils() {}
@@ -46,3 +45,5 @@ public final class NavigationUtils {
         });
     }
 }
+
+

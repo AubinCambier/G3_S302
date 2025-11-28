@@ -1,5 +1,6 @@
 
 import labyrinthe.modele.*;
+import labyrinthe.test.TestUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

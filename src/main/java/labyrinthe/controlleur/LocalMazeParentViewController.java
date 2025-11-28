@@ -21,7 +21,7 @@ public class LocalMazeParentViewController implements KeyController {
         this.gameController = controller;
     }
 
-    /** Reprend le focus clavier dès que l'utilisateur clique dans la vue afin que les déplacements restent actifs. */
+    /** Reprend le focus clavier dès que l'utilisateur clique dans la vue. */
     public void onMouseClicked() {
         view.requestFocus();
     }
@@ -36,7 +36,7 @@ public class LocalMazeParentViewController implements KeyController {
             case LEFT -> gameController.moveLeft();
             case RIGHT -> gameController.moveRight();
 
-            case ESCAPE -> view.askBackToMenu(); // relayer la demande de retour menu
+            case ESCAPE -> view.askBackToMenu();
 
             default -> { /* rien */ }
         }

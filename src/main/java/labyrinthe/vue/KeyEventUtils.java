@@ -4,8 +4,7 @@ import javafx.scene.Node;
 import javafx.scene.input.KeyEvent;
 
 /**
- * Utilitaires pour brancher un EventHandler sur la scène associée à un noeud
- * et centraliser la gestion du focus/clavier pour les vues JavaFX.
+ * utilitaire pour gérer les événements clavier
  */
 public final class KeyEventUtils {
     private KeyEventUtils() {}
@@ -22,4 +21,6 @@ public final class KeyEventUtils {
         });
     }
 }
+
+
 

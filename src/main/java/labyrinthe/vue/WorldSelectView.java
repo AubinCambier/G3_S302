@@ -19,10 +19,6 @@ import labyrinthe.modele.SaveManager;
 
 import java.net.URL;
 
-/**
- * Écran de sélection des mondes : affiche la progression d'une sauvegarde,
- * construit la configuration choisie et redirige vers DifficultySelectView.
- */
 public class WorldSelectView extends BorderPane {
 
     private final Save save;
@@ -78,14 +74,12 @@ public class WorldSelectView extends BorderPane {
         KeyEventUtils.bindSceneKeyHandler(this, sceneKeyHandler);
     }
 
-    /** Gère flèches/Entrée/Echap pour naviguer ou revenir aux slots. */
     public void handleKey(KeyEvent e) {
         if (e.getCode() == KeyCode.ESCAPE) { backToSaves(); e.consume(); return; }
         if (e.getCode() == KeyCode.LEFT) { move(-1); e.consume(); return; }
         if (e.getCode() == KeyCode.RIGHT) { move(1); e.consume(); return; }
         if (e.getCode() == KeyCode.ENTER) { confirm(); e.consume(); return; }
     }
-    /** Reconstruit les cartes monde + badges en fonction de la progression. */
     public void refresh() {
         row.getChildren().clear();
         int maxWorld = save.getProgress().size();
@@ -175,13 +169,11 @@ public class WorldSelectView extends BorderPane {
         return box;
     }
 
-    /** Déplace la sélection et l'indicateur visuel en bornant sur 1..worldCount. */
     public void move(int dir) {
         int maxWorld = save.getProgress().size();
         selectedWorld = Math.max(1, Math.min(maxWorld, selectedWorld + dir));
         refresh();
     }
-    /** Vérifie l'accès au monde et charge DifficultySelectView (ou ParentGame). */
     public void confirm() {
         Save.WorldProgress wp = save.getProgress().get(selectedWorld);
         if (!motherMode) {
@@ -203,7 +195,6 @@ public class WorldSelectView extends BorderPane {
         DifficultySelectView d = new DifficultySelectView(save, selectedWorld, mode, saveManager);
         SceneUtils.replaceRoot(s, d, getWidth(), getHeight());
     }
-    /** Retourne aux slots de sauvegarde en conservant la taille de fenêtre. */
     public void backToSaves() {
         Stage s = (Stage) getScene().getWindow();
         SaveSlotView v = new SaveSlotView(mode, motherMode);
@@ -211,7 +202,6 @@ public class WorldSelectView extends BorderPane {
     }
 
     // Called by controller
-    /** Mis à jour lors d'un clic sur une carte monde pour refléter la sélection. */
     public void setSelectedWorld(int idx) { this.selectedWorld = idx; refresh(); }
 
     private URL must(String path) { return labyrinthe.modele.ResourceUtils.must(path); }

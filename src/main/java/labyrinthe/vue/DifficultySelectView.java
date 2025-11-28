@@ -18,15 +18,9 @@ import labyrinthe.modele.PlayConfigPresets;
 
 import java.net.URL;
 
-/**
- * Écran de choix de difficulté : affiche les trois cartes easy/medium/hard pour un monde donné,
- * met en avant la progression de la sauvegarde et délègue les interactions au contrôleur.
- */
 public class DifficultySelectView extends BorderPane {
 
-    /**
-     * Utilitaire pour WorldSelectView : construit la configuration correspondante à une difficulté.
-     */
+    // Utilisé par WorldSelectView pour construire rapidement une PlayConfig parent/mère
     public static PlayConfig createConfigFor(int worldIndex, int difficultyIndex) {
         int idx = Math.max(0, Math.min(2, difficultyIndex));
         String difficulty = (idx == 0 ? "easy" : idx == 1 ? "medium" : "hard");
@@ -93,7 +87,6 @@ public class DifficultySelectView extends BorderPane {
         });
     }
 
-    /** Gère flèches/Entrée/Echap pour déplacer le curseur de difficulté ou revenir en arrière. */
     public void handleKey(KeyEvent e) {
         if (e.getCode() == KeyCode.ESCAPE) { backToWorlds(); e.consume(); return; }
         if (e.getCode() == KeyCode.LEFT) { move(-1); e.consume(); return; }
@@ -101,7 +94,6 @@ public class DifficultySelectView extends BorderPane {
         if (e.getCode() == KeyCode.ENTER) { startGame(); e.consume(); return; }
     }
 
-    /** Reconstruit les cartes (titres/badges) pour refléter la sélection courante. */
     public void refresh() {
         row.getChildren().clear();
         String[] names = {"EASY", "MEDIUM", "HARD"};
@@ -130,12 +122,10 @@ public class DifficultySelectView extends BorderPane {
         }
     }
 
-    /** Déplace le curseur gauche/droite tout en bornant sur easy/hard. */
     public void move(int dir) {
         selected = Math.max(0, Math.min(2, selected + dir));
         refresh();
     }
-    /** Calcule la PlayConfig selon monde/difficulté puis bascule vers GameScreen/ParentGameScreen. */
     public void startGame() {
         String difficulty = selected == 0 ? "easy" : selected == 1 ? "medium" : "hard";
         int stageStep = Math.max(1, Math.min(6, worldIndex));
@@ -191,7 +181,6 @@ public class DifficultySelectView extends BorderPane {
             SceneUtils.replaceRoot(s, screen, getWidth(), getHeight());
         }
     }
-    /** Retourne à l'écran WorldSelect en conservant la même taille de scène. */
     public void backToWorlds() {
         Stage s = (Stage) getScene().getWindow();
         WorldSelectView w = new WorldSelectView(save, mode, saveManager);
@@ -204,3 +193,4 @@ public class DifficultySelectView extends BorderPane {
         return url;
     }
 }
+

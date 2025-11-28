@@ -1,9 +1,5 @@
 package labyrinthe.modele;
 
-/**
- * Mode Parent : orchestre le déplacement du parent et la logique associée
- * au bébé (variante père/mère).
- */
 public class ParentGame extends GameBase {
 
     private final MazeParent mazeParent;
@@ -11,8 +7,8 @@ public class ParentGame extends GameBase {
     private boolean isMotherMode = false;
 
     /**
-     * @param maze       labyrinthe parent/child partagé
-     * @param player     joueur contrôlant le parent
+     * @param maze labyrinthe parent/child partagé
+     * @param player joueur contrôlant le parent
      * @param motherMode true pour activer la variante « mère » (bébé attiré)
      */
     public ParentGame(MazeParent maze, Player player, boolean motherMode) {
@@ -25,10 +21,7 @@ public class ParentGame extends GameBase {
 
         player.setGameFather(this);
     }
-
-    /**
-     * Variante père (enfant en déplacement aléatoire).
-     */
+    // supercharge qui ne gere pas le mode mere
     public ParentGame(MazeParent maze, Player player) {
         this(maze, player, false);
     }
@@ -48,21 +41,14 @@ public class ParentGame extends GameBase {
         return isMotherMode;
     }
 
-    /**
-     * Active ou désactive la variante mère.
-     */
     public void setMotherMode(boolean mode) {
         this.isMotherMode = mode;
     }
 
-    /** @return position actuelle du bébé */
     public Position getEnfantPosition() {
         return enfantPosition;
     }
 
-    /**
-     * Synchronise la position du bébé avec le labyrinthe utilisé par les vues.
-     */
     public void setEnfantPosition(Position pos) {
         this.enfantPosition = pos;
         if (getMaze() instanceof MazeParent mf) {

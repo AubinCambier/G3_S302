@@ -19,10 +19,6 @@ public class MazeViewController implements KeyController{
         this.gameController = gameController;
     }
 
-    /**
-     * Traduits les flèches du clavier en mouvements dans le modèle uniquement
-     * lorsque la vue fonctionne en autonome (sinon GameScreen s'en charge).
-     */
     @Override
     public void onKeyPressed(KeyEvent e) {
         if (view.isExternalControl()) return;

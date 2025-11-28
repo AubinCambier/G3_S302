@@ -23,7 +23,7 @@ public class MemoryGame extends StandardGame {
         if (current < MEMO_TIME) {
             isMemorizing = true;
             int rest = MEMO_TIME - current;
-            return "MEMORISEZ ! " + rest + "s";
+            return "MÉMORISEZ ! " + rest + "s";
         } else if (current < MEMO_TIME + PLAY_TIME) {
             isMemorizing = false;
             int rest = (MEMO_TIME + PLAY_TIME) - current;

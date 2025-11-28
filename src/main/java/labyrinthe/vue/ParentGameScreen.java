@@ -11,10 +11,6 @@ import labyrinthe.modele.SaveSession;
 
 import java.net.URL;
 
-/**
- * Écran complet du mode Parent : assemble la vue globale et la vue locale parent,
- * instancie un GameController dédié et déclenche la génération adaptée.
- */
 public class ParentGameScreen extends BorderPane {
 
     private final DefaultGameController controller;

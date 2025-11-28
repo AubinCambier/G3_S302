@@ -1,3 +1,5 @@
+package labyrinthe.test;
+
 import labyrinthe.modele.Maze;
 import labyrinthe.modele.Position;
 

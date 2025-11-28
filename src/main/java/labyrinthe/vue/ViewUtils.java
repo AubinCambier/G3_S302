@@ -10,8 +10,7 @@ import javafx.scene.layout.Region;
 import labyrinthe.modele.ResourceUtils;
 
 /**
- * Utilitaires communs aux vues JavaFX (fond, barre logo, stylesheets) pour
- * standardiser l'apparence des écrans Mazeio.
+ * petit utilitaire pour éviter de dupliquer le code des views
  */
 public final class ViewUtils {
     private ViewUtils() {}
@@ -46,4 +45,5 @@ public final class ViewUtils {
         }
     }
 }
+
 

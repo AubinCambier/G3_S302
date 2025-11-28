@@ -23,8 +23,7 @@ import labyrinthe.controlleur.ParentModeSelectController;
 import java.net.URL;
 
 /**
- * Sélecteur de sous-mode Parent (Parent / Mère) : carrousel plein écran qui
- * appelle le ParentModeSelectController pour charger le sous-mode ou revenir.
+ * Sélecteur de sous-mode Parent (Parent / Mère) avec un carrousel style PS4.
  */
 public class ParentModeSelectView extends StackPane {
 

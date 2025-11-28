@@ -17,10 +17,6 @@ import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 
-/**
- * Menu principal animé : affiche le carrousel des modes, gère l'écran de chargement
- * et transmet les actions vers le MenuController.
- */
 public class Menu extends StackPane {
 
     // Variables de gestion

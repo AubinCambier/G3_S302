@@ -16,24 +16,15 @@ import labyrinthe.vue.EndlessSelectView;
 import labyrinthe.vue.GameScreen;
 import labyrinthe.vue.Menu;
 
-/**
- * Contrôleur de l'écran Endless : synchronise le modèle {@link EndlessSelectModel},
- * met à jour la vue et gère les interactions clavier/souris (sélection, relance, lancement).
- */
 public class EndlessSelectController implements KeyController {
     private final EndlessSelectView view;
     private final EndlessSelectModel model;
 
-    /**
-     * @param view composant graphique à mettre à jour
-     * @param model source des configurations générées
-     */
     public EndlessSelectController(EndlessSelectView view, EndlessSelectModel model) {
         this.view = view;
         this.model = model;
     }
 
-    /** Initialise la vue avec les données issues du modèle et des stats session. */
     public void initialize() {
         updateHint();
         updateScore();
@@ -41,7 +32,6 @@ public class EndlessSelectController implements KeyController {
         renderOptions();
     }
 
-    /** Rappelée lors d'un clic pour redonner le focus clavier à la vue. */
     public void onMouseClicked() {
         view.requestFocus();
     }
@@ -74,13 +64,11 @@ public class EndlessSelectController implements KeyController {
         }
     }
 
-    /** Déplace la sélection dans le modèle puis reflète le choix dans l’UI. */
     private void move(int dir) {
         model.moveSelection(dir);
         renderOptions();
     }
 
-    /** Tente un reroll (si disponible), recrée les cartes et actualise les libellés d’aide. */
     private void regenerate() {
         if (!SaveSession.isEndlessRerollAvailable()) {
             view.rerollLabel.setText("Reroll déjà utilisé");
@@ -94,7 +82,6 @@ public class EndlessSelectController implements KeyController {
         renderOptions();
     }
 
-    /** Recrée complètement la rangée d’options dans la vue à partir du modèle. */
     private void renderOptions() {
         view.optionRow.getChildren().clear();
         PlayConfig[] opts = model.getOptions();
@@ -103,12 +90,6 @@ public class EndlessSelectController implements KeyController {
         }
     }
 
-    /**
-     * Construit la tuile affichée pour une configuration donnée.
-     *
-     * @param cfg configuration à présenter
-     * @param isSelected true si cette tuile correspond au curseur afin d'afficher l'indicateur
-     */
     private VBox createOptionNode(PlayConfig cfg, boolean isSelected) {
         VBox node = new VBox(8);
         node.setAlignment(Pos.CENTER);
@@ -161,7 +142,6 @@ public class EndlessSelectController implements KeyController {
         return node;
     }
 
-    /** Lance GameScreen avec la configuration sélectionnée et remplace la racine de scène. */
     private void startGame() {
         PlayConfig selected = model.getSelectedConfig();
         SaveSession.setConfig(selected);
@@ -169,8 +149,6 @@ public class EndlessSelectController implements KeyController {
         // Si c'est le mode memory, configurer SaveSession pour le mode memory
         if ("memory".equals(selected.getDifficulty())) {
             SaveSession.set(null, -1, new labyrinthe.modele.SaveManager(), labyrinthe.modele.GameProgressMode.MEMORY);
-        } else {
-            SaveSession.setProgressMode(labyrinthe.modele.GameProgressMode.PROGRESSION);
         }
         
         Stage s = (Stage) view.getScene().getWindow();
@@ -178,24 +156,20 @@ public class EndlessSelectController implements KeyController {
         SceneUtils.replaceRoot(s, screen, view.getWidth(), view.getHeight());
     }
 
-    /** Retourne au menu principal en réinstanciant la vue Menu sur la même scène. */
     private void backToMenu() {
         Stage s = (Stage) view.getScene().getWindow();
         Menu menu = new Menu(s, false);
         SceneUtils.replaceRoot(s, menu, view.getWidth(), view.getHeight());
     }
 
-    /** Met à jour le libellé rappelant les raccourcis utilisables sur cet écran. */
     private void updateHint() {
         view.hintLabel.setText("←/→ pour sélectionner, Entrée pour lancer, Échap pour menu");
     }
 
-    /** Remplace le score affiché par le compteur du modèle (labyrinthes terminés). */
     private void updateScore() {
         view.scoreLabel.setText("Terminés: " + model.getFinishedCount());
     }
 
-    /** Ajuste le message de reroll selon que l’utilisateur a encore une relance disponible. */
     private void updateRerollLabel() {
         view.rerollLabel.setText(
                 SaveSession.isEndlessRerollAvailable() ? "R: recharger (1 fois)" : "Plus de reroll disponible"

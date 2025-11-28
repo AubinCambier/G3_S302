@@ -19,10 +19,7 @@ public class GameScreenController implements KeyController{
         this.gameController = gameController;
     }
 
-    /**
-     * Lit les champs du formulaire (mode libre ou config sauvegardée) et demande au
-     * {@link GameController} de générer un nouveau labyrinthe, ce qui mettra à jour les deux vues.
-     */
+    /** Déclenche la régénération du labyrinthe selon les valeurs du formulaire. */
     public void onGenerate() {
         if (labyrinthe.modele.SaveSession.getProgressMode() == labyrinthe.modele.GameProgressMode.MEMORY) {
             if (gameController instanceof DefaultGameController dgc) {
@@ -64,13 +61,11 @@ public class GameScreenController implements KeyController{
         gameController.generateGame(w, h, pct);
     }
 
-    /** Passe les raccourcis clavier à la vue pour qu'elle gère bascule globale/locale et menus. */
+    /** Transmet les raccourcis clavier à la vue pour qu'elle gère les bascules (caméra, etc.). */
     public void onKeyPressed(KeyEvent e) { view.onKey(e); }
 
-    /** Convertit le texte d'un champ en entier utilisable pour les dimensions affichées. */
     private int parseOrDefault(String s, int def) {
         try { return Integer.parseInt(s.trim()); } catch (Exception ex) { return def; }
     }
-    /** Borne les valeurs utilisateur pour éviter des tailles non gérables côté vue. */
     private int clamp(int v, int min, int max) { return Math.max(min, Math.min(max, v)); }
 }

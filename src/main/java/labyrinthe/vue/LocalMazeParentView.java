@@ -17,10 +17,6 @@ import labyrinthe.modele.SceneUtils;
 
 import java.net.URL;
 
-/**
- * Vue locale du mode Parent : affiche le labyrinthe vu par le parent, les sprites
- * spécifiques et observe le GameController pour rester synchronisée.
- */
 public class LocalMazeParentView extends BorderPane implements GameObserver {
 
     private final GameController controller;
@@ -108,7 +104,6 @@ public class LocalMazeParentView extends BorderPane implements GameObserver {
         requestFocus();
     }
 
-    /** Ouvre une confirmation avant de quitter le mode parent. */
     public void askBackToMenu() {
         Stage s = (Stage) getScene().getWindow();
         PopupOverlay.showConfirm(s, "Retour", "Retour au menu ?", () -> {
@@ -124,7 +119,6 @@ public class LocalMazeParentView extends BorderPane implements GameObserver {
     }
 
     // ==================== GameObserver ====================
-    /** Prépare le canvas local parent quand une nouvelle partie est générée. */
     @Override
     public void onGameCreated(Object gameObj) {
         if (gameObj instanceof ParentGame gp) {
@@ -133,7 +127,6 @@ public class LocalMazeParentView extends BorderPane implements GameObserver {
         }
     }
 
-    /** Rafraîchit la position parent/enfant après chaque mouvement. */
     @Override
     public void onPlayerMoved(Object gameObj) {
         if (gameObj instanceof ParentGame gp) {
@@ -142,8 +135,6 @@ public class LocalMazeParentView extends BorderPane implements GameObserver {
         }
     }
 
-    /** Relaye la victoire vers l'écran principal qui affichera la popup correspondante. */
-    @Override
     public void onGameWon(Object gameObj) {
         if (gameObj instanceof ParentGame gp) {
             this.game = gp;

@@ -20,10 +20,6 @@ import javafx.util.Duration;
 
 import java.net.URL;
 
-/**
- * Vue locale standard : affiche le labyrinthe en plein écran avec minuterie,
- * brouillard éventuel et relie les entrées clavier au GameController.
- */
 public class LocalMazeView extends BorderPane implements GameObserver {
 
     private final boolean estLibre;
@@ -107,7 +103,6 @@ public class LocalMazeView extends BorderPane implements GameObserver {
     }
 
 
-    /** Gère les touches dédiées à la vue locale (déplacement, switch, retour menu). */
     public void handleKey(KeyEvent e) {
         if (externalControl) return; // clavier désactivé en mode intégré
         if (e.getCode() == KeyCode.ESCAPE) { askBackToMenu(); e.consume(); return; }
@@ -122,19 +117,17 @@ public class LocalMazeView extends BorderPane implements GameObserver {
         }
     }
 
-    /** Active/désactive la gestion locale du clavier (mode intégré = true). */
     public void setExternalControl(boolean enabled) { this.externalControl = enabled; }
-    /** Redessine immédiatement le canvas avec les positions actuelles. */
     public void redraw() { if (game != null) canvas.draw(game.getMaze(), game.getPlayer()); }
 
-    /** Remplace la racine par la vue globale lorsque l'utilisateur appuie sur G. */
+
+
     public void switchToGlobal() {
         Stage s = (Stage) getScene().getWindow();
         MazeView global = new MazeView(controller, estLibre);
         SceneUtils.replaceRoot(s, global, getWidth(), getHeight());
     }
 
-    /** Ouvre la popup confirmant un retour au menu principal. */
     public void askBackToMenu() {
         Stage s = (Stage) getScene().getWindow();
         PopupOverlay.showConfirm(s, "Retour au menu", "Voulez-vous revenir au menu principal ?", () -> {
@@ -145,7 +138,6 @@ public class LocalMazeView extends BorderPane implements GameObserver {
 
     private URL must(String path) { return labyrinthe.modele.ResourceUtils.must(path); }
     // ——— GameObserver ———
-    /** Prépare sprites/timer lorsque GameController crée une nouvelle partie. */
     @Override
     public void onGameCreated(Object game) {
         if(!(game instanceof StandardGame)) return;
@@ -159,14 +151,14 @@ public class LocalMazeView extends BorderPane implements GameObserver {
         canvas.draw(this.game.getMaze(), this.game.getPlayer());
 
     }
-    /** Déclenché après chaque déplacement pour rafraîchir le canvas. */
     @Override
     public void onPlayerMoved(Object gameObj) {
         if (!(gameObj instanceof StandardGame g)) return;
         this.game = g;
         canvas.draw(g.getMaze(), g.getPlayer());
     }
-    /** Affiche l'écran de victoire et propose la régénération ou le retour au monde. */
+
+
     @Override
     public void onGameWon(Object game) {
         if(!(game instanceof StandardGame) || game==null) return;
@@ -199,3 +191,5 @@ public class LocalMazeView extends BorderPane implements GameObserver {
         uiTimer.play();
     }
 }
+
+
