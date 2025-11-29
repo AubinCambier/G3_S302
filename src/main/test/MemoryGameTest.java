@@ -1,5 +1,3 @@
-package labyrinthe;
-
 import labyrinthe.modele.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -75,7 +73,7 @@ class MemoryGameTest {
         // Juste avant la fin
         game.setTime(54);
         game.getFormattedTime(); // Met à jour l'état
-        assertTrue(game.isLost(), "Pas encore perdu à 54s");
+        assertFalse(game.isLost(), "Pas encore perdu à 54s");
 
         // Pile à la fin ou après
         game.setTime(55);

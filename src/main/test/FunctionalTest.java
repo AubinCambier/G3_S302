@@ -1,6 +1,5 @@
-package labyrinthe.test;
-
 import labyrinthe.modele.*;
+import labyrinthe.test.TestUtils;
 import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
